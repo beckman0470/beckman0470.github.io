@@ -1,0 +1,3 @@
+本包僅包含 index.html、js/dragon-recent.js、assets/home-collage/mom-manga-cover.webp。
+依資料夾路徑覆蓋 GitHub。沒有修改其他遊戲原始程式。
+漫畫使用真實 Vocus 連結；原鼠窩遊戲透過遊戲間入口載入，保留原功能。

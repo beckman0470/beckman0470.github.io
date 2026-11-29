@@ -40,3 +40,66 @@
   render();
   window.addEventListener('pageshow', render);
 })();
+
+
+/* 2026-11-29: Mouse Room -> comics / game-room move. Runs after mom-room and room-content defer scripts. */
+(()=>{'use strict';
+if(location.pathname!=='/rooms.html')return;
+const room=new URLSearchParams(location.search).get('room');
+if(room!=='mom'&&room!=='games')return;
+const $=(s,root=document)=>root.querySelector(s), el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e;};
+const urls={s1:'https://vocus.cc/tags/%E9%9B%9E%E7%88%B8%E7%88%B8%E8%88%87%E5%B0%8F%E5%A6%BE',s2:'https://vocus.cc/article/6b099742fd8978000133a31c',s3:'https://vocus.cc/article/6b0b76b5fd8978000182cc02',all:'https://vocus.cc/salon/jisoopama-baby-cat'};
+const style=el('style');style.id='cdj-manga-room-style';style.textContent=`
+body.cdj-manga-reading .cdj-greeting[data-room=mom] .greeting-character:not(:first-of-type){display:none!important}
+body.cdj-manga-reading .cdj-greeting[data-room=mom] .mom-calendar-hit{display:none!important}
+body.cdj-manga-reading .cdj-welcome .cdj-welcome-summary{display:none!important}
+body.cdj-manga-reading #house-content>.mom-room-block,body.cdj-manga-reading #house-content>h2,body.cdj-manga-reading #house-content>.house-cards,body.cdj-manga-reading .room-link-bar,body.cdj-manga-reading .room-inline-stage{display:none!important}
+.cdj-manga-portal{max-width:1100px;margin:20px auto 36px;padding:clamp(16px,2.5vw,30px);background:#fffdf7;border:1px solid #dfdfd0;border-radius:24px;box-shadow:0 9px 25px #384e3820;color:#264438}
+.cdj-manga-portal h2{margin:0 0 8px;font-size:clamp(25px,3vw,38px)}.cdj-manga-portal p{line-height:1.75;margin:0 0 16px}
+.cdj-manga-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:center}
+.cdj-manga-hero img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:17px}
+.cdj-manga-coffee{font-size:14px;color:#785c3e;font-weight:700}
+.cdj-manga-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.cdj-manga-grid a{display:flex;flex-direction:column;gap:8px;justify-content:space-between;padding:14px;text-decoration:none;background:#f6f2e6;border:1px solid #e1dfcf;border-radius:16px;min-height:110px}
+.cdj-manga-grid a strong{font-size:17px}.cdj-manga-grid a small{color:#677364;font-size:13px}
+.cdj-moved-game-portal{margin:22px auto;max-width:1150px;padding:20px;border:1px solid #d7e1d3;background:#fffdf7;border-radius:20px}
+.cdj-moved-game-portal h2{margin:0 0 10px}.cdj-moved-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.cdj-moved-grid button,.cdj-moved-grid a{font:inherit;text-align:left;cursor:pointer;padding:14px;border:1px solid #d5dac8;border-radius:14px;background:#f5f7ec;color:#294838;text-decoration:none;min-height:60px}
+.cdj-moved-frame{width:100%;min-height:650px;border:1px solid #d5dac8;border-radius:14px;margin-top:14px;background:#fff}
+body.cdj-manga-game-embed .site-header,body.cdj-manga-game-embed .site-footer,body.cdj-manga-game-embed footer,body.cdj-manga-game-embed .cdj-welcome,body.cdj-manga-game-embed .room-link-bar,body.cdj-manga-game-embed #house-content>h2,body.cdj-manga-game-embed #house-content>.house-cards,body.cdj-manga-game-embed .room-inline-stage,body.cdj-manga-game-embed .room-guide-strip{display:none!important}
+body.cdj-manga-game-embed #house-content>.mom-room-block{display:none!important}
+body.cdj-manga-game-embed #house-content>.mom-room-block.cdj-active-mom-game{display:block!important}
+body.cdj-manga-game-embed #house-content{padding:8px!important;margin:0 auto!important}
+@media(max-width:750px){.cdj-manga-hero{grid-template-columns:1fr}.cdj-manga-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cdj-moved-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cdj-moved-frame{min-height:680px}}
+`;document.head.append(style);
+const mount=()=>{
+ const host=$('#house-content');if(!host)return;
+ const activities=[['鼠媽媽排行程','mom-plan'],['鼠姊姊的一天','mom-life'],['弟弟怎麼了','mom-needs']];
+ if(room==='mom'){
+  const playMode=new URLSearchParams(location.search).get('play');
+  if(playMode==='1'){
+    document.body.classList.add('cdj-manga-game-embed');
+    const target=(location.hash||'#mom-plan').slice(1);
+    host.querySelectorAll('.mom-room-block').forEach(d=>{if(d.id===target){d.open=true;d.classList.add('cdj-active-mom-game');}});
+    return;
+  }
+  document.body.classList.add('cdj-manga-reading');
+  // Remove children's visible sprites in mouse room; they remain in the game room.
+  const scene=$('.cdj-greeting[data-room=mom]');const actors=scene?.querySelectorAll('.greeting-character:not(.greeting-cat)');
+  actors?.forEach((a,i)=>{if(i>0)a.hidden=true;});
+  const hero=$('.cdj-welcome');const title=hero?.querySelector('h1');if(title)title.textContent='鼠媽媽的漫畫咖啡館';
+  const lbl=hero?.querySelector('.cdj-welcome-label');if(lbl)lbl.textContent='鼠窩 · 看漫畫';
+  const portal=el('section','cdj-manga-portal');portal.id='manga-library';portal.innerHTML='<div class="cdj-manga-hero"><div><span class="cdj-manga-coffee">漫畫 × 咖啡 × 鼠媽媽的休息時間</span><h2>今天想看哪一篇漫畫？</h2><p>泡杯咖啡，從《雞爸爸與小妾》開始。故事原文在 Vocus 閱讀；原有的親子遊戲已移至遊戲間入口。</p></div><img src="/assets/home-collage/mom-manga-cover.webp" width="960" height="640" alt="溫馨的漫畫閱讀角落"></div>';
+  const grid=el('div','cdj-manga-grid');
+  [['第一季｜相遇',urls.s1,'瀏覽已刊漫畫'],['第二季｜妳比我想像的有趣',urls.s2,'閱讀第二季完結篇'],['第三季｜我們一起創造的世界',urls.s3,'閱讀第三季作品'],['更多漫畫與文章',urls.all,'前往 Vocus 創作房間']].forEach(([label,url,sub])=>{const a=el('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.append(el('strong','',label),el('small','',sub+' ↗'));grid.append(a);});portal.append(grid);host.prepend(portal);
+ }else{
+  if($('#cdj-moved-game-portal'))return;
+  const section=el('section','cdj-moved-game-portal');section.id='cdj-moved-game-portal';section.append(el('h2','','鼠姊姊與龍弟弟｜家庭小遊戲'),el('p','','原本鼠窩的親子任務和遊戲，從這裡開始玩。'));
+  const grid=el('div','cdj-moved-grid');
+  activities.forEach(([name,id])=>{const b=el('button','',name);b.type='button';b.addEventListener('click',()=>{let frame=$('#cdj-moved-game-frame');if(!frame){frame=el('iframe','cdj-moved-frame');frame.id='cdj-moved-game-frame';frame.title='親子遊戲';frame.loading='eager';section.append(frame);}frame.title=name;frame.src='/rooms.html?room=mom&play=1#'+id;frame.scrollIntoView({block:'start',behavior:'smooth'});});grid.append(b);});
+  [['鼠媽媽的咖啡小幫手','/relax-family.html?host=mom&game=coffee'],['鼠媽媽英文排字','/mom-words.html'],['鼠媽媽彈珠打磚塊','/mom-breakout.html'],['鼠姊姊學習樂園','/play/?area=dodo'],['龍弟弟快樂天地','/play/?area=dragon']].forEach(([name,url])=>{const a=el('a','',name+' ↗');a.href=url;grid.append(a);});
+  section.append(grid);const anchor=$('#game-categories')||host.firstElementChild;host.insertBefore(section,anchor);
+ }
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
+})();

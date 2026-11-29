@@ -3,44 +3,42 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>雞爸爸生活研究室｜客廳看影片、雞窩讀文章、遊戲間挑遊戲</title>
-<meta name="description" content="在客廳看一家人的影片，到雞窩讀生活故事和親子健康期刊，也能逛餐廳、廚房、鼠窩等房間，挑一款親子小遊戲。">
+<title>雞爸爸生活研究室｜看影片、讀文章、看漫畫、玩遊戲</title>
+<meta name="description" content="雞爸爸生活研究室：到客廳看影片、雞窩看文章、鼠窩看漫畫，或去遊戲間玩親子遊戲。">
 <link rel="stylesheet" href="/css/home-room-guide.css?v=20261121-8">
+<style>
+/* Four equal featured rooms; preserve the remainder of the existing homepage. */
+.room-grid.room-featured{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.5vw,24px)}
+.room-grid.room-featured .room-card{min-width:0}
+.room-grid.room-featured .room-card:first-child{grid-column:auto!important}
+.room-grid.room-featured .room-cover img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.room-grid.room-featured .room-card-body h3{font-size:clamp(21px,2.8vw,43px)}
+.room-grid.room-featured .room-card-body p{font-size:clamp(13px,1.5vw,19px)}
+@media(max-width:900px){.room-grid.room-featured{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.room-grid.room-featured{gap:10px}.room-grid.room-featured .room-card-body{padding:10px!important}.room-grid.room-featured .room-card-body h3{font-size:clamp(20px,5.8vw,26px)}.room-grid.room-featured .room-cover img{aspect-ratio:4/3}}
+</style>
 </head>
 <body data-welcome-page="home">
 <a class="skip" href="#site-content">跳到主要內容</a>
 <header class="site-header">
  <div class="header-inner"><a class="brand" href="/"><img src="/assets/img/logo-avatar.png" alt="" width="42" height="42"><strong>雞爸爸生活研究室</strong></a>
- <nav aria-label="主要導覽"><a href="/" aria-current="page">首頁</a><a href="/videos.html">客廳</a><a href="/articles.html">雞窩</a><a href="/rooms.html?room=games">遊戲間</a><a href="/relax.html">大人放風</a><a href="/family.html">認識我們</a></nav></div>
+ <nav aria-label="主要導覽"><a href="/" aria-current="page">首頁</a><a href="/videos.html">客廳</a><a href="/articles.html">雞窩</a><a href="/rooms.html?room=mom">鼠窩</a><a href="/rooms.html?room=games">遊戲間</a><a href="/relax.html">大人放風</a><a href="/family.html">認識我們</a></nav></div>
 </header>
 <main class="site-layout" id="site-content">
  <div class="site-main">
   <section aria-labelledby="home-title" class="home-intro">
    <h1 id="home-title">今天想去哪個房間？</h1>
   </section>
-  <section class="room-grid room-featured" aria-label="影片、文章和遊戲">
-   <article class="room-card" id="tour-living">
-<a class="room-cover room-tile" href="/videos.html"><img src="/assets/greetings/v1/room-living.webp" width="960" height="640" alt="" fetchpriority="high"><div class="room-card-body"><h3>看影片</h3><p>客廳 · 12 部</p></div></a>
-</article><article class="room-card" id="tour-study">
-<a class="room-cover room-tile" href="/articles.html"><img src="/assets/greetings/v1/room-study-16x9.webp" width="960" height="640" alt="" ><div class="room-card-body"><h3>看文章</h3><p>雞窩 · 198 篇</p></div></a>
-</article><article class="room-card" id="tour-games">
-<a class="room-cover room-tile" href="/rooms.html?room=games"><img src="/assets/greetings/v1/room-games.webp" width="960" height="640" alt="" ><div class="room-card-body"><h3>玩遊戲</h3><p>遊戲間 · 74 款</p></div></a>
-</article>
+  <section class="room-grid room-featured" aria-label="看影片、看文章、看漫畫、玩遊戲">
+   <article class="room-card" id="tour-living"><a class="room-cover room-tile" href="/videos.html"><img src="/assets/greetings/v1/room-living.webp" width="960" height="640" alt="" fetchpriority="high"><div class="room-card-body"><h3>看影片</h3><p>客廳</p></div></a></article>
+   <article class="room-card" id="tour-study"><a class="room-cover room-tile" href="/articles.html"><img src="/assets/greetings/v1/room-study-16x9.webp" width="960" height="640" alt=""><div class="room-card-body"><h3>看文章</h3><p>雞窩</p></div></a></article>
+   <article class="room-card" id="tour-mom"><a class="room-cover room-tile" href="/rooms.html?room=mom"><img src="/assets/home-collage/mom-manga-cover.webp" width="960" height="640" alt="鼠媽媽的漫畫閱讀角落"><div class="room-card-body"><h3>看漫畫</h3><p>鼠窩</p></div></a></article>
+   <article class="room-card" id="tour-games"><a class="room-cover room-tile" href="/rooms.html?room=games"><img src="/assets/greetings/v1/room-games.webp" width="960" height="640" alt=""><div class="room-card-body"><h3>玩遊戲</h3><p>遊戲間</p></div></a></article>
   </section>
 
-  <section aria-labelledby="more-rooms"><h2 id="more-rooms">其他房間</h2><div class="room-grid"><article class="room-card" id="tour-dining">
-<a class="room-cover room-tile" href="/rooms.html?room=dining"><img src="/assets/greetings/v1/room-dining.webp" width="960" height="640" alt="" loading="lazy"><div class="room-card-body"><h3>練點餐</h3><p>餐廳</p></div></a>
-</article><article class="room-card" id="tour-mom">
-<a class="room-cover room-tile" href="/rooms.html?room=mom"><img src="/assets/greetings/v1/room-mom-12.webp" width="960" height="640" alt="" loading="lazy"><div class="room-card-body"><h3>學語言</h3><p>鼠窩</p></div></a>
-</article><article class="room-card" id="tour-ama">
-<a class="room-cover room-tile" href="/rooms.html?room=ama"><img src="/assets/greetings/v1/room-ama.webp" width="960" height="640" alt="" loading="lazy"><div class="room-card-body"><h3>學佛法</h3><p>兔窩</p></div></a>
-</article><article class="room-card" id="tour-kitchen">
-<a class="room-cover room-tile" href="/rooms.html?room=kitchen"><img src="/assets/greetings/v1/room-kitchen.webp" width="960" height="640" alt="" loading="lazy"><div class="room-card-body"><h3>玩料理</h3><p>廚房</p></div></a>
-</article><article class="room-card" id="tour-bathroom">
-<a class="room-cover room-tile" href="/rooms.html?room=bathroom"><img src="/assets/greetings/v1/room-bathroom.webp" width="960" height="640" alt="" loading="lazy"><div class="room-card-body"><h3>學清潔</h3><p>浴室</p></div></a>
-</article></div></section>
+  <section aria-labelledby="more-rooms"><h2 id="more-rooms">其他房間</h2><div class="room-grid"><article class="room-card" id="tour-dining"><a class="room-cover room-tile" href="/rooms.html?room=dining"><img src="/assets/greetings/v1/room-dining.webp" width="960" height="640" alt="" loading="lazy"><div class="room-card-body"><h3>練點餐</h3><p>餐廳</p></div></a></article><article class="room-card" id="tour-ama"><a class="room-cover room-tile" href="/rooms.html?room=ama"><img src="/assets/greetings/v1/room-ama.webp" width="960" height="640" alt="" loading="lazy"><div class="room-card-body"><h3>學佛法</h3><p>兔窩</p></div></a></article><article class="room-card" id="tour-kitchen"><a class="room-cover room-tile" href="/rooms.html?room=kitchen"><img src="/assets/greetings/v1/room-kitchen.webp" width="960" height="640" alt="" loading="lazy"><div class="room-card-body"><h3>玩料理</h3><p>廚房</p></div></a></article><article class="room-card" id="tour-bathroom"><a class="room-cover room-tile" href="/rooms.html?room=bathroom"><img src="/assets/greetings/v1/room-bathroom.webp" width="960" height="640" alt="" loading="lazy"><div class="room-card-body"><h3>學清潔</h3><p>浴室</p></div></a></article></div></section>
 <section class="recent-updates" aria-labelledby="recent-title"><h2 id="recent-title">最近更新</h2><div class="recent-grid"><a href="/videos.html#featured-yahoo-video"><img src="/assets/greetings/v1/room-living.webp" alt="" width="640" height="360" loading="lazy"><div><span>客廳精選</span><strong>我們家的逃脫大師——雅虎</strong></div></a><a href="/articles/vocus-20261105-0175e775.html"><img src="/assets/posts/vocus-import-20261105/df5d2a84638656d6f002.webp" alt="" width="640" height="360" loading="lazy"><div><span>雞窩新文章</span><strong>天天東坡肉，厚厚蘇軾圈</strong></div></a><a href="/videos.html#bicycle-race"><img src="/assets/play/bike/park.webp" alt="" width="640" height="360" loading="lazy"><div><span>遊戲更新</span><strong>鼠姊姊騎腳踏車</strong></div></a></div></section>
-  <section aria-labelledby="family-title"><h2 id="family-title">雞爸爸一家</h2><div class="family-photos"><a href="/articles.html"><img src="/assets/home-collage/dad.webp" width="1200" height="800" alt="" loading="lazy"><span>雞爸爸的創作日常</span></a><a href="/play/"><img src="/assets/home-collage/kids.webp" width="1200" height="800" alt="" loading="lazy"><span>鼠姊姊和龍弟弟</span></a><a href="/family.html"><img src="/assets/home-collage/grownups.webp" width="1200" height="800" alt="" loading="lazy"><span>認識雞爸爸一家</span></a></div></section>
+<section aria-labelledby="family-title"><h2 id="family-title">雞爸爸一家</h2><div class="family-photos"><a href="/articles.html"><img src="/assets/home-collage/dad.webp" width="1200" height="800" alt="" loading="lazy"><span>雞爸爸的創作日常</span></a><a href="/play/"><img src="/assets/home-collage/kids.webp" width="1200" height="800" alt="" loading="lazy"><span>鼠姊姊和龍弟弟</span></a><a href="/family.html"><img src="/assets/home-collage/grownups.webp" width="1200" height="800" alt="" loading="lazy"><span>認識雞爸爸一家</span></a></div></section>
  </div>
 </main>
 <footer><a href="/">雞爸爸生活研究室</a><nav aria-label="頁尾導覽"><a href="/family.html">認識我們</a><a href="/stickers.html">貼圖小舖</a><a href="/relax.html">大人放風</a></nav></footer>
