@@ -86,6 +86,7 @@ const mount=()=>{
   document.body.classList.add('cdj-manga-reading');
   // Remove children's visible sprites in mouse room; they remain in the game room.
   const scene=$('.cdj-greeting[data-room=mom]');const actors=scene?.querySelectorAll('.greeting-character:not(.greeting-cat)');
+  const backdrop=scene?.querySelector('.greeting-scene');if(backdrop)backdrop.style.setProperty('background-image','url("/assets/greetings/v1/room-mom-comic-cafe.webp?v=20261129-b1")','important');
   actors?.forEach((a,i)=>{if(i>0)a.hidden=true;});
   const hero=$('.cdj-welcome');const title=hero?.querySelector('h1');if(title)title.textContent='鼠媽媽的漫畫咖啡館';
   const lbl=hero?.querySelector('.cdj-welcome-label');if(lbl)lbl.textContent='鼠窩 · 看漫畫';

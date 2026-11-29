@@ -2,6 +2,7 @@
 (()=>{'use strict';
 const path=location.pathname;
 if(!['/videos.html','/articles.html','/rooms.html'].includes(path))return;
+if(!document.querySelector('link[data-cdj-brand-b1]')){const link=document.createElement('link');link.rel='stylesheet';link.href='/css/cdj-brand-unified.css?v=20261129-b1';link.dataset.cdjBrandB1='';document.head.append(link);}
 const apply=()=>{
  if(path==='/videos.html'){
    // Legacy extra shortcut. Actual altar hotspots & the worship entry remain intact.

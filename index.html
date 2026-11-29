@@ -6,34 +6,26 @@
 <title>雞爸爸生活研究室｜看影片、讀文章、看漫畫、玩遊戲</title>
 <meta name="description" content="雞爸爸生活研究室：到客廳看影片、雞窩看文章、鼠窩看漫畫，或去遊戲間玩親子遊戲。">
 <link rel="stylesheet" href="/css/home-room-guide.css?v=20261121-8">
-<style>
-/* Four equal featured rooms; preserve the remainder of the existing homepage. */
-.room-grid.room-featured{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.5vw,24px)}
-.room-grid.room-featured .room-card{min-width:0}
-.room-grid.room-featured .room-card:first-child{grid-column:auto!important}
-.room-grid.room-featured .room-cover img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
-.room-grid.room-featured .room-card-body h3{font-size:clamp(21px,2.8vw,43px)}
-.room-grid.room-featured .room-card-body p{font-size:clamp(13px,1.5vw,19px)}
-@media(max-width:900px){.room-grid.room-featured{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:440px){.room-grid.room-featured{gap:10px}.room-grid.room-featured .room-card-body{padding:10px!important}.room-grid.room-featured .room-card-body h3{font-size:clamp(20px,5.8vw,26px)}.room-grid.room-featured .room-cover img{aspect-ratio:4/3}}
-</style>
+<link rel="stylesheet" href="/css/cdj-brand-unified.css?v=20261129-b1">
 </head>
 <body data-welcome-page="home">
 <a class="skip" href="#site-content">跳到主要內容</a>
 <header class="site-header">
  <div class="header-inner"><a class="brand" href="/"><img src="/assets/img/logo-avatar.png" alt="" width="42" height="42"><strong>雞爸爸生活研究室</strong></a>
- <nav aria-label="主要導覽"><a href="/" aria-current="page">首頁</a><a href="/videos.html">客廳</a><a href="/articles.html">雞窩</a><a href="/rooms.html?room=mom">鼠窩</a><a href="/rooms.html?room=games">遊戲間</a><a href="/relax.html">大人放風</a><a href="/family.html">認識我們</a></nav></div>
+ <nav aria-label="主要導覽"><a href="/" aria-current="page">首頁</a><a href="/videos.html">客廳</a><a href="/articles.html">雞窩</a><a href="/rooms.html?room=dining">餐廳</a><a href="/rooms.html?room=mom">鼠窩</a><a href="/rooms.html?room=ama">兔窩</a><a href="/rooms.html?room=kitchen">廚房</a><a href="/rooms.html?room=bathroom">浴室</a><a href="/rooms.html?room=games">遊戲間</a><a href="/stickers.html">貼圖小舖</a><a href="/family.html">認識我們</a></nav></div>
 </header>
 <main class="site-layout" id="site-content">
  <div class="site-main">
   <section aria-labelledby="home-title" class="home-intro">
-   <h1 id="home-title">今天想去哪個房間？</h1>
+   <p class="home-eyebrow">CHICKEN DAD JOURNAL · 家庭生活研究室</p>
+   <h1 id="home-title">今天，想一起做什麼？</h1>
+   <p class="home-subtitle">看一段影片、讀一篇故事、翻開漫畫，或一起玩個遊戲。</p>
   </section>
   <section class="room-grid room-featured" aria-label="看影片、看文章、看漫畫、玩遊戲">
-   <article class="room-card" id="tour-living"><a class="room-cover room-tile" href="/videos.html"><img src="/assets/greetings/v1/room-living.webp" width="960" height="640" alt="" fetchpriority="high"><div class="room-card-body"><h3>看影片</h3><p>客廳</p></div></a></article>
-   <article class="room-card" id="tour-study"><a class="room-cover room-tile" href="/articles.html"><img src="/assets/greetings/v1/room-study-16x9.webp" width="960" height="640" alt=""><div class="room-card-body"><h3>看文章</h3><p>雞窩</p></div></a></article>
-   <article class="room-card" id="tour-mom"><a class="room-cover room-tile" href="/rooms.html?room=mom"><img src="/assets/home-collage/mom-manga-cover.webp" width="960" height="640" alt="鼠媽媽的漫畫閱讀角落"><div class="room-card-body"><h3>看漫畫</h3><p>鼠窩</p></div></a></article>
-   <article class="room-card" id="tour-games"><a class="room-cover room-tile" href="/rooms.html?room=games"><img src="/assets/greetings/v1/room-games.webp" width="960" height="640" alt=""><div class="room-card-body"><h3>玩遊戲</h3><p>遊戲間</p></div></a></article>
+   <article class="room-card" id="tour-living"><a class="room-cover room-tile" href="/videos.html"><img src="/assets/home-featured/videos.webp" width="960" height="640" alt="" fetchpriority="high"><div class="room-card-body"><h3><span aria-hidden="true">▣</span> 看影片</h3><p>客廳 · 一家人的生活片段</p></div></a></article>
+   <article class="room-card" id="tour-study"><a class="room-cover room-tile" href="/articles.html"><img src="/assets/home-featured/articles.webp" width="960" height="640" alt=""><div class="room-card-body"><h3><span aria-hidden="true">▤</span> 看文章</h3><p>雞窩 · 故事與研究筆記</p></div></a></article>
+   <article class="room-card" id="tour-mom"><a class="room-cover room-tile" href="/rooms.html?room=mom"><img src="/assets/home-featured/comics.webp" width="960" height="640" alt="鼠媽媽的漫畫閱讀角落"><div class="room-card-body"><h3><span aria-hidden="true">▥</span> 看漫畫</h3><p>鼠窩 · 咖啡與漫畫時光</p></div></a></article>
+   <article class="room-card" id="tour-games"><a class="room-cover room-tile" href="/rooms.html?room=games"><img src="/assets/home-featured/games.webp" width="960" height="640" alt=""><div class="room-card-body"><h3><span aria-hidden="true">✧</span> 玩遊戲</h3><p>遊戲間 · 親子互動遊樂園</p></div></a></article>
   </section>
 
   <section aria-labelledby="more-rooms"><h2 id="more-rooms">其他房間</h2><div class="room-grid"><article class="room-card" id="tour-dining"><a class="room-cover room-tile" href="/rooms.html?room=dining"><img src="/assets/greetings/v1/room-dining.webp" width="960" height="640" alt="" loading="lazy"><div class="room-card-body"><h3>練點餐</h3><p>餐廳</p></div></a></article><article class="room-card" id="tour-ama"><a class="room-cover room-tile" href="/rooms.html?room=ama"><img src="/assets/greetings/v1/room-ama.webp" width="960" height="640" alt="" loading="lazy"><div class="room-card-body"><h3>學佛法</h3><p>兔窩</p></div></a></article><article class="room-card" id="tour-kitchen"><a class="room-cover room-tile" href="/rooms.html?room=kitchen"><img src="/assets/greetings/v1/room-kitchen.webp" width="960" height="640" alt="" loading="lazy"><div class="room-card-body"><h3>玩料理</h3><p>廚房</p></div></a></article><article class="room-card" id="tour-bathroom"><a class="room-cover room-tile" href="/rooms.html?room=bathroom"><img src="/assets/greetings/v1/room-bathroom.webp" width="960" height="640" alt="" loading="lazy"><div class="room-card-body"><h3>學清潔</h3><p>浴室</p></div></a></article></div></section>
