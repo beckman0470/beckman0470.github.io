@@ -52,10 +52,26 @@ listing = listing.replace(match[0], `const stories = ${JSON.stringify(stories).r
 await write('articles.html',listing);
 
 const latest = manga.at(-1), latestArticle = nonComics[0];
+// Cache covers locally so homepage images do not depend on browser hotlink access.
+async function cacheCover(url, fallback) {
+  if (!url) return fallback;
+  const source = new URL(url);
+  const filename = source.pathname.split('/').at(-1);
+  if (source.protocol !== 'https:' || source.hostname !== 'images.vocus.cc' || !/^[a-zA-Z0-9-]+\.(png|gif|jpe?g|webp)$/i.test(filename)) throw new Error('Unexpected cover URL');
+  const response = await fetch(source);
+  if (!response.ok || !response.headers.get('content-type')?.startsWith('image/')) throw new Error(`Cover download failed: ${response.status}`);
+  const bytes = Buffer.from(await response.arrayBuffer());
+  if (!bytes.length) throw new Error('Empty cover image');
+  await fs.mkdir('assets/recent-covers', {recursive:true});
+  await fs.writeFile(`assets/recent-covers/${filename}`, bytes);
+  return `/assets/recent-covers/${filename}`;
+}
+const comicCover = await cacheCover(latest.cover, '/assets/home-featured/comics.webp');
+const articleCover = await cacheCover(latestArticle.article.thumbnailUrl, '/assets/home-featured/articles.webp');
 let home = await read('index.html');
 const recent = `<section class="recent-updates" aria-labelledby="recent-title"><h2 id="recent-title">最近更新</h2><div class="recent-grid">
-<a href="${escape(latest.url)}" target="_blank" rel="noopener noreferrer"><img src="${escape(latest.cover)}" alt="" width="640" height="360" loading="lazy"><div><span>最新漫畫 · ${latest.date}</span><strong>${escape(latest.title)}</strong></div></a>
-<a href="https://vocus.cc/article/${latestArticle.contentId}" target="_blank" rel="noopener noreferrer"><img src="${escape(latestArticle.article.thumbnailUrl||'/assets/home-featured/articles.webp')}" alt="" width="640" height="360" loading="lazy"><div><span>最新文章 · ${date(latestArticle.publishAt)}</span><strong>${escape(latestArticle.title)}</strong></div></a>
+<a href="${escape(latest.url)}" target="_blank" rel="noopener noreferrer"><img src="${escape(comicCover)}" alt="" width="640" height="360" loading="lazy"><div><span>最新漫畫 · ${latest.date}</span><strong>${escape(latest.title)}</strong></div></a>
+<a href="https://vocus.cc/article/${latestArticle.contentId}" target="_blank" rel="noopener noreferrer"><img src="${escape(articleCover)}" alt="" width="640" height="360" loading="lazy"><div><span>最新文章 · ${date(latestArticle.publishAt)}</span><strong>${escape(latestArticle.title)}</strong></div></a>
 <a href="/videos.html#featured-yahoo-video"><img src="/assets/greetings/v1/room-living.webp" alt="" width="640" height="360" loading="lazy"><div><span>影片精選</span><strong>我們家的逃脫大師——雅虎</strong></div></a>
 </div><p class="content-sync-date">內容核對：${date(new Date())} · <a href="/rooms.html?room=mom#manga-library">漫畫全集</a> · <a href="/articles.html#cards-grid">全部文章</a></p></section>`;
 home = home.replace(/<section class="recent-updates"[\s\S]*?<\/section>/, recent);
