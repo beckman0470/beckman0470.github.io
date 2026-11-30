@@ -153,4 +153,28 @@ html body[data-cdj-page] main .media-library-label{font-size:20px!important;marg
 html body[data-cdj-page] main .cdj-entrance-copy>.ornament{display:none!important}
 html body[data-cdj-page] main [data-cdj-lead]{font-family:"Huninn","Microsoft JhengHei",sans-serif!important;font-size:20px!important;line-height:1.8!important;color:#64715f!important}
 @media(max-width:760px){html body[data-cdj-page] main [data-cdj-lead]{font-size:18px!important}}
-@media(max-width:760px){html body header.cdj-unified-header .entry-subnav{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;max-width:100%!important;width:100%!important;gap:18px!important;padding:4px 16px 10px!important;box-sizing:border-box!important;scrollbar-width:thin}html body header.cdj-unified-header .entry-subnav a{flex:0 0 auto!important;white-space:nowrap!important;font-size:16px!important;min-height:40px;display:flex;align-items:center}html body header.cdj-unified-header .cdj-unified-inner{min-width:0!important;overflow:hidden!important}}
+@media(max-width:760px){html body header.cdj-unified-header .entry-subnav{display:flex!important;flex-wrap:nowrap!important;justify-content:flex-start!important;overflow-x:auto!important;max-width:100%!important;width:100%!important;gap:18px!important;padding:4px 16px 10px!important;box-sizing:border-box!important;scrollbar-width:thin}html body header.cdj-unified-header .entry-subnav a{flex:0 0 auto!important;white-space:nowrap!important;font-size:16px!important;min-height:40px;display:flex;align-items:center}html body header.cdj-unified-header .cdj-unified-inner{min-width:0!important;overflow:hidden!important}}/* 2026-11-30: retain the room palette; simplify only narrow-screen navigation. */
+header.cdj-unified-header .cdj-mobile-nav{display:none!important}
+.cdj-shelf-tools{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:16px 0 22px}
+.cdj-shelf-tools>a,.cdj-shelf-tools select{min-height:44px;padding:10px 14px;border:1px solid #bfcbb6;border-radius:12px;background:#fffdf7;color:#355a44;font:inherit}
+.cdj-shelf-tools>a:first-child{background:#355a44;color:#fffdf7;text-decoration:none}
+.cdj-shelf-tools label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cdj-shelf-tools a:focus-visible,.cdj-shelf-tools select:focus-visible{outline:3px solid #bd8044;outline-offset:3px}
+.content-sync-date{font-size:14px;color:#526750;line-height:1.8}
+@media(max-width:760px){
+ html body header.cdj-unified-header .entry-subnav{display:none!important}
+ header.cdj-unified-header .cdj-unified-inner{gap:8px!important}
+ header.cdj-unified-header .cdj-mobile-nav{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;width:100%;gap:4px;position:relative}
+ header.cdj-unified-header .cdj-mobile-nav>a,header.cdj-unified-header .cdj-mobile-nav summary{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:48px;padding:8px 2px;font:600 14px/1.4 "Microsoft JhengHei",sans-serif;color:#355a44;text-decoration:none;text-align:center;border-radius:10px;cursor:pointer;list-style:none}
+ header.cdj-unified-header .cdj-mobile-nav summary::-webkit-details-marker{display:none}
+ header.cdj-unified-header .cdj-mobile-nav [aria-current=page]{background:#e8eddf;box-shadow:inset 0 -2px #a67b46}
+ header.cdj-unified-header .cdj-more-room-links{position:absolute;z-index:100;right:0;top:calc(100% + 4px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:min(320px,100%);padding:12px;box-sizing:border-box;border:1px solid #d9decd;border-radius:16px;background:#fffdf7;box-shadow:0 8px 24px #30453026}
+ header.cdj-unified-header .cdj-more-room-links a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:4px;color:#355a44;text-decoration:none;border-radius:8px}
+ header.cdj-unified-header .cdj-more-room-links a:hover{background:#e8eddf}
+ header.cdj-unified-header .cdj-mobile-nav a:focus-visible,header.cdj-unified-header .cdj-mobile-nav summary:focus-visible{outline:3px solid #bd8044;outline-offset:1px}
+ .cdj-shelf-tools{gap:10px}.cdj-shelf-tools label{width:100%}
+}
+@media(max-width:760px){
+ html body header.cdj-unified-header{z-index:100!important}
+ html body header.cdj-unified-header .cdj-unified-inner{overflow:visible!important}
+}

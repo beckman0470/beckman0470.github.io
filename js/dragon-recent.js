@@ -109,36 +109,35 @@ const mount=()=>{
   const lbl=hero?.querySelector('.cdj-welcome-label');if(lbl)lbl.textContent='鼠窩 · 看漫畫';
   const portal=el('section','cdj-manga-portal');portal.id='manga-library';
   portal.innerHTML='<div class="cdj-shelf-heading"><div><h2>鼠媽媽的漫畫書架</h2><p>選一集，直接前往 Vocus 閱讀。</p></div><a class="cdj-shelf-all" href="'+urls.s1+'" target="_blank" rel="noopener noreferrer">所有漫畫 ↗</a></div>';
-  const episodes=[
-    [20,'圖像修改與差異比對','https://vocus.cc/article/6b0b8bebfd8978000186527c','第三季'],
-    [19,'AI 成為有產值的夥伴','https://vocus.cc/article/6b0b8181fd89780001848500','第三季'],
-    [18,'擺脫 AI 腔','https://vocus.cc/article/6b0b76b5fd8978000182cc02','第三季'],
-    [17,'一起打造互動網站','https://vocus.cc/article/6b0b6febfd8978000181c00a','第三季'],
-    [16,'妳比我想像的還有趣・完結','https://vocus.cc/article/6b099742fd8978000133a31c','第二季'],
-    [15,'文章要有自己的味道','https://vocus.cc/article/6b0992a1fd8978000132d332','第二季'],
-    [14,'她有了自己的名字','https://vocus.cc/article/6b098349fd897800013016ad','第二季'],
-    [13,'我們的共同設定集','https://vocus.cc/article/6b0981b8fd897800012fc99c','第二季']
-  ];
+  const episodes=[[1,"《雞爸爸與小妾》第一季EP1","https://vocus.cc/article/6b068d3efd89780001959522","第一季"],[2,"《雞爸爸與小妾》第一季EP2","https://vocus.cc/article/6b07f421fd89780001d5faeb","第一季"],[3,"《雞爸爸與小妾》第一季EP3","https://vocus.cc/article/6b07ff23fd89780001d82a93","第一季"],[4,"《雞爸爸與小妾》第一季EP4","https://vocus.cc/article/6b08ea08fd89780001129d56","第一季"],[5,"《雞爸爸與小妾》第一季EP5","https://vocus.cc/article/6b08ebdbfd8978000112e914","第一季"],[6,"《雞爸爸與小妾》第一季EP6","https://vocus.cc/article/6b08f5b2fd8978000114c5a2","第一季"],[7,"《雞爸爸與小妾》第一季EP7","https://vocus.cc/article/6b08fbc3fd8978000115f67c","第一季"],[8,"(完)","https://vocus.cc/article/6b091939fd897800011b6539","第一季"],[9,"《雞爸爸與小妾》第二季EP9","https://vocus.cc/article/6b093e01fd897800012323e5","第二季"],[10,"《雞爸爸與小妾》第二季EP10","https://vocus.cc/article/6b09438ffd89780001245828","第二季"],[11,"《雞爸爸與小妾》第二季EP11","https://vocus.cc/article/6b094dfbfd89780001266e5d","第二季"],[12,"《雞爸爸與小妾》第二季EP12","https://vocus.cc/article/6b097761fd897800012de6b9","第二季"],[13,"《雞爸爸與小妾》第二季EP13","https://vocus.cc/article/6b0981b8fd897800012fc99c","第二季"],[14,"《雞爸爸與小妾》第二季EP14","https://vocus.cc/article/6b098349fd897800013016ad","第二季"],[15,"《雞爸爸與小妾》第二季EP15","https://vocus.cc/article/6b0992a1fd8978000132d332","第二季"],[16,"(完)","https://vocus.cc/article/6b099742fd8978000133a31c","第二季"],[17,"不會寫網頁，也能打造自己的互動網站嗎？","https://vocus.cc/article/6b0b6febfd8978000181c00a","第三季"],[18,"擺脫AI腔！教你用提示詞工程保留個人寫作風格與獨特語氣","https://vocus.cc/article/6b0b76b5fd8978000182cc02","第三季"],[19,"如何讓 AI 成為有產值的專案成員","https://vocus.cc/article/6b0b8181fd89780001848500","第三季"],[20,"AI角色的圖像修改與差異比對","https://vocus.cc/article/6b0b8bebfd8978000186527c","第三季"],[21,"如何降低AI產生錯誤資訊的機率","https://vocus.cc/article/6b0bf5d0fd8978000199587f","第三季"]];
+  const tools=el('div','cdj-shelf-tools');
+  const start=el('a','','從 EP01 開始 ↗');start.href=episodes[0][2];start.target='_blank';start.rel='noopener noreferrer';
+  const latest=el('a','','最新 EP'+String(episodes.at(-1)[0]).padStart(2,'0')+' ↗');latest.href=episodes.at(-1)[2];latest.target='_blank';latest.rel='noopener noreferrer';
+  const seasonLabel=el('label','','選擇季別 '),seasonSelect=el('select');seasonSelect.setAttribute('aria-label','選擇漫畫季別');
+  [['all','全部集數'],['第一季','第一季 EP01–08'],['第二季','第二季 EP09–16'],['第三季','第三季 EP17 起']].forEach(([value,label])=>{const option=el('option','',label);option.value=value;seasonSelect.append(option);});seasonLabel.append(seasonSelect);
+  tools.append(start,latest,seasonLabel);portal.append(tools);
   const grid=el('div','cdj-manga-grid');
   const pages=el('nav','cdj-shelf-pagination');pages.setAttribute('aria-label','漫畫書架分頁');
   const previous=el('button','','← 上一頁'),next=el('button','','下一頁 →');previous.type=next.type='button';
   const count=el('span','cdj-shelf-count');count.setAttribute('aria-live','polite');
   pages.append(previous,count,next);portal.append(grid,pages);host.prepend(portal);
-  let page=0;const pageSize=4;
+  let page=0;const pageSize=8;
+  const selectedEpisodes=()=>episodes.filter(e=>seasonSelect.value==='all'||e[3]===seasonSelect.value);
+  seasonSelect.addEventListener('change',()=>{page=0;renderShelf();});
   function renderShelf(){
     grid.replaceChildren();
-    episodes.slice(page*pageSize,(page+1)*pageSize).forEach(([ep,title,url,season])=>{
+    selectedEpisodes().slice(page*pageSize,(page+1)*pageSize).forEach(([ep,title,url,season])=>{
       const card=el('a','cdj-manga-episode');card.href=url;card.target='_blank';card.rel='noopener noreferrer';
       const art=el('div','cdj-manga-cover');art.setAttribute('aria-hidden','true');
       art.append(el('span','cdj-manga-cover-label','雞爸爸與小妾'),el('span','cdj-manga-cover-no','EP '+String(ep).padStart(2,'0')),el('span','cdj-manga-cover-season',season));
-      const info=el('div','cdj-manga-episode-info');info.append(el('small','',season+' · EP'+ep),el('strong','',title),el('span','','開始閱讀 ↗'));
+      const info=el('div','cdj-manga-episode-info');info.append(el('small','',season+' · EP'+String(ep).padStart(2,'0')),el('strong','',title),el('span','','開始閱讀 ↗'));
       card.append(art,info);grid.append(card);
     });
-    count.textContent=(page+1)+' / '+Math.ceil(episodes.length/pageSize);
-    previous.disabled=page===0;next.disabled=(page+1)*pageSize>=episodes.length;
+    count.textContent=(page+1)+' / '+Math.ceil(selectedEpisodes().length/pageSize);
+    previous.disabled=page===0;next.disabled=(page+1)*pageSize>=selectedEpisodes().length;
   }
   previous.addEventListener('click',()=>{if(page>0){page--;renderShelf();}});
-  next.addEventListener('click',()=>{if((page+1)*pageSize<episodes.length){page++;renderShelf();}});
+  next.addEventListener('click',()=>{if((page+1)*pageSize<selectedEpisodes().length){page++;renderShelf();}});
   renderShelf();
  }else{
   if($('#cdj-moved-game-portal'))return;

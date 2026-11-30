@@ -1,14 +1,21 @@
 /* Shared centered header. Old article and archive layouts receive the same brand and destinations. */
 (()=>{'use strict';if(typeof document==='undefined')return;const host=document.querySelector('header');if(!host)return;
-const version='room6';
-if(!document.querySelector('link[data-entry-nav-style="'+version+'"]')){const link=document.createElement('link');link.rel='stylesheet';link.href='/css/site-entry-nav.css?v=20261106-order2';link.dataset.entryNavStyle=version;document.head.append(link);}
+const version='room-mobile-20261130';
+if(!document.querySelector('link[data-entry-nav-style="'+version+'"]')){const link=document.createElement('link');link.rel='stylesheet';link.href='/css/site-entry-nav.css?v=20261130-mobile1';link.dataset.entryNavStyle=version;document.head.append(link);}
 host.classList.add('cdj-unified-header');
 if(host.dataset.unifiedHeader===version)return;
 const inner=document.createElement('div');inner.className='cdj-unified-inner';const brand=document.createElement('a');brand.className='cdj-unified-brand';brand.href='/';brand.setAttribute('aria-label','雞爸爸生活研究室首頁');
 const avatar=document.createElement('img');avatar.src='/assets/img/logo-avatar.png';avatar.alt='';avatar.width=52;avatar.height=52;const text=document.createElement('span'),name=document.createElement('strong'),english=document.createElement('small');name.textContent='雞爸爸生活研究室';english.textContent='CHICKEN DAD JOURNAL';text.append(name,english);brand.append(avatar,text);
 const nav=document.createElement('nav');nav.className='entry-subnav';nav.setAttribute('aria-label','主要導覽');const path=location.pathname;
 [["/","首頁"],["/videos.html","客廳"],["/articles.html","雞窩"],["/rooms.html?room=dining","餐廳"],["/rooms.html?room=mom","鼠窩"],["/rooms.html?room=ama","兔窩"],["/rooms.html?room=kitchen","廚房"],["/rooms.html?room=bathroom","浴室"],["/rooms.html?room=games","遊戲間"],["/stickers.html","貼圖小舖"],["/family.html","認識我們"]].forEach(([url,label])=>{const a=document.createElement('a');a.href=url;a.textContent=label;const active=url.startsWith('/rooms.html?')?((path==='/rooms.html'&&new URLSearchParams(location.search).get('room')===new URL(url,location.origin).searchParams.get('room'))||(url==='/rooms.html?room=dining'&&path.startsWith('/dining-'))||(url==='/rooms.html?room=ama'&&path.startsWith('/ama-'))||(url==='/rooms.html?room=games'&&(path.startsWith('/play/')||path.startsWith('/relax')||path==='/dad-arcade.html'))):url==='/'?(path==='/'||path==='/index.html'):url==='/articles.html'?(path==='/articles.html'||path.startsWith('/articles/')):url==='/family.html'?(path==='/family.html'||path==='/about.html'):url==='/play/'?path.startsWith('/play/'):url==='/relax.html'?(path==='/relax.html'||path==='/relax-family.html'||path==='/play/family-lab.html'):path===url;if(active)a.setAttribute('aria-current','page');nav.append(a);});
-inner.append(brand,nav);host.replaceChildren(inner);host.dataset.unifiedHeader=version;
+const mobile=document.createElement('nav');mobile.className='cdj-mobile-nav';mobile.setAttribute('aria-label','手機主要導覽');
+const destinations=[['/articles.html','文章・雞窩'],['/rooms.html?room=mom','漫畫・鼠窩'],['/rooms.html?room=games','遊戲間']];
+destinations.forEach(([url,label])=>{const a=document.createElement('a');a.href=url;a.textContent=label;const source=[...nav.children].find(n=>n.getAttribute('href')===url);if(source?.hasAttribute('aria-current'))a.setAttribute('aria-current','page');mobile.append(a);});
+const more=document.createElement('details');more.className='cdj-more-rooms';const summary=document.createElement('summary');summary.textContent='更多房間';const extra=document.createElement('div');extra.className='cdj-more-room-links';
+[...nav.children].filter(a=>!destinations.some(d=>d[0]===a.getAttribute('href'))).forEach(a=>extra.append(a.cloneNode(true)));more.append(summary,extra);mobile.append(more);
+more.addEventListener('keydown',e=>{if(e.key==='Escape'){more.open=false;summary.focus();}});
+extra.addEventListener('click',e=>{if(e.target.closest('a'))more.open=false;});
+inner.append(brand,nav,mobile);host.replaceChildren(inner);host.dataset.unifiedHeader=version;
 })();
 
 

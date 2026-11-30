@@ -1,0 +1,6 @@
+已取消的人物改版
+PR：https://github.com/beckman0470/beckman0470.github.io/pull/8
+分支：update/approved-family-portraits-20260929
+最後提交：90d202a66493bd8271dfba7bda3f2c6854315edd
+對主分支：4筆獨有提交，落後296筆（2026-11-30檢查）。
+使用者表示人物後來決定不改。請勿合併此舊分支到主站。
