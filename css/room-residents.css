@@ -1,0 +1,22 @@
+/* One responsive size model; room position still determines foreground/background depth. */
+html body[data-welcome-page] .cdj-room-entrance .cdj-greeting .cdj-resident{
+ width:calc(var(--resident-frame)*.55)!important;height:calc(var(--resident-frame)*.4)!important;
+ margin-left:calc(var(--resident-frame)*-.275)!important;translate:0 calc(var(--resident-frame)*-.55)!important;scale:1!important;
+}
+html body[data-welcome-page] .cdj-room-entrance .cdj-greeting .cdj-resident :is(.greeting-sprite,.greeting-pose){
+ width:var(--resident-frame)!important;height:var(--resident-frame)!important;bottom:calc(var(--resident-frame)*-.55)!important;
+}
+html body[data-welcome-page] .cdj-room-entrance .cdj-greeting .comic-mom{animation:none!important;transform:none!important;z-index:8!important}
+html body[data-welcome-page] .cdj-room-entrance .cdj-greeting .comic-mom .greeting-pose{display:none!important}
+html body[data-welcome-page] .cdj-room-entrance .cdj-greeting .comic-mom .greeting-sprite{
+ background-size:200% 200%!important;background-position:0 0!important;animation:none!important;visibility:visible!important;
+}
+html body[data-welcome-page] .cdj-room-entrance .cdj-greeting .comic-mom[data-comic-state=walk] .greeting-sprite{animation:comic-step .65s ease-in-out infinite!important}
+html body[data-welcome-page] .cdj-room-entrance .cdj-greeting .comic-mom[data-comic-state=choose] .greeting-sprite{background-position:100% 0!important}
+html body[data-welcome-page] .cdj-room-entrance .cdj-greeting .comic-mom:is([data-comic-state=read],[data-comic-state=jump]) .greeting-sprite{background-position:0 100%!important}
+html body[data-welcome-page] .cdj-room-entrance .cdj-greeting .comic-mom[data-comic-state=seated] .greeting-sprite{background-position:100% 100%!important}
+.comic-beanbag{position:absolute;z-index:7;border:0;background:transparent;cursor:pointer;border-radius:40%;min-width:44px;min-height:44px;padding:0}
+.comic-beanbag:focus-visible{outline:3px solid #fff3bc;outline-offset:3px}
+html body[data-welcome-page] .cdj-room-entrance .cdj-greeting:is(.is-paused,.is-offscreen) .comic-mom .greeting-sprite{animation-play-state:paused!important}
+@keyframes comic-step{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 -3px;rotate:1deg}}
+@media(prefers-reduced-motion:reduce){html body[data-welcome-page] .cdj-room-entrance .cdj-greeting .comic-mom .greeting-sprite{animation:none!important}}

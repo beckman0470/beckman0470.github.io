@@ -205,3 +205,5 @@ inner.append(brand,nav,mobile);host.replaceChildren(inner);host.dataset.unifiedH
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',addReturn,{once:true});else addReturn();
 })();
+// Shared room residents load after the existing room scripts finish mounting.
+(()=>{const load=()=>{if(document.querySelector('script[data-room-residents]')||!document.querySelector('.cdj-room-entrance .cdj-greeting[data-room]'))return;const css=document.createElement('link');css.rel='stylesheet';css.href='/css/room-residents.css?v=20261201-1';document.head.append(css);const script=document.createElement('script');script.dataset.roomResidents='true';script.src='/js/room-residents.js?v=20261201-1';document.body.append(script);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',load,{once:true});else load();window.addEventListener('load',load,{once:true});})();

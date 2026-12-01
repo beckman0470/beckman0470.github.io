@@ -48,6 +48,9 @@ const added = nonComics.filter(x=>!oldTitles.has(x.title.trim())).map(x=>{
 });
 const byUrl = new Map(nonComics.map(x=>[`https://vocus.cc/article/${x.contentId}`,x]));
 const stories = [...added,...old].map(x=>{const source=byUrl.get(x.href);if(x.source==='vocus'&&source){const journal=classify(source);return {...x,journal,roomLabel:labels[journal]};}return x;}).sort((a,b)=>b.date.localeCompare(a.date));
+// Imported article cards also use local covers, including existing imported records.
+const remoteCovers = stories.filter(x=>x.cover?.startsWith('https://images.vocus.cc/'));
+for(let i=0;i<remoteCovers.length;i+=4) await Promise.all(remoteCovers.slice(i,i+4).map(async x=>{x.cover=await cacheCover(x.cover,'/assets/home-featured/articles.webp');}));
 listing = listing.replace(match[0], `const stories = ${JSON.stringify(stories).replaceAll('<','\\u003c')};`);
 await write('articles.html',listing);
 
