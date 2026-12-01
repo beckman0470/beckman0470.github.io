@@ -82,3 +82,4 @@ await write('index.html',home);
 await fs.mkdir('data',{recursive:true});
 await write('data/vocus-sync.json',JSON.stringify({syncedAt:new Date().toISOString(),source:'https://vocus.cc/salon/jisoopama-baby-cat',articleCount:stories.length,episodes:manga},null,2)+'\n');
 console.log(`Synced ${manga.length} episodes, added ${added.length} articles; total ${stories.length}.`);
+await (await import('./update-home-counts.mjs')).updateHomeCounts();
