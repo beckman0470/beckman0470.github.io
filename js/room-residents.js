@@ -15,6 +15,7 @@ function mount(){
   }
   const people=[...stage.querySelectorAll('.greeting-character:not(.greeting-cat)')];
   people.forEach(person=>person.classList.add('cdj-resident'));
+  if(stage.dataset.room==='living')people[0]?.classList.add('resident-stationary');
   function size(){const rect=scene.getBoundingClientRect(),h=rect.height,box=stage.getBoundingClientRect();
    people.forEach((person,index)=>{const label=person.getAttribute('aria-label')||'',foot=box.bottom-person.getBoundingClientRect().bottom;
     const role=/龍弟弟|弟弟怎麼/.test(label)?.60:/鼠姊姊|荳荳|姊姊的一天/.test(label)?.76:/兔阿嬤/.test(label)?.94:1;
@@ -46,9 +47,11 @@ function comicMom(stage,scene,mom){
  function draw(now){const dt=last?Math.min(100,now-last):0;last=now;
   if(!pause())elapsed+=dt;
   const r=scene.getBoundingClientRect(),p=stage.getBoundingClientRect(),z=Math.max(r.width/1672,r.height/941),pos=getComputedStyle(scene).backgroundPosition.split(' '),dx=r.left-p.left+(r.width-1672*z)*(parseFloat(pos[0])||50)/100,dy=r.top-p.top+(r.height-941*z)*(parseFloat(pos[1])||50)/100;
-  let x=820,y=700,state='read',arc=0;
+  let x=920,y=700,state='read',arc=0;
   const phase=elapsed%22000;
-  if(!seated&&jumpAt===null&&!reduced.matches){if(phase<7000){state='walk';x=1100-phase/7000*280;y=720-phase/7000*20;}else if(phase<11000){state='choose';x=820;y=700;}else if(phase<17000){state='read';x=820;y=700;}else{state='walk';x=820+(phase-17000)/5000*280;y=700+(phase-17000)/5000*20;}}
+  // The reaching hand sits left of the sprite centre: at x=920 it meets
+  // the middle bookshelf (around image x=780), rather than the adjacent wall.
+  if(!seated&&jumpAt===null&&!reduced.matches){if(phase<7000){state='walk';x=1100-phase/7000*180;y=720-phase/7000*20;}else if(phase<11000){state='choose';x=920;y=700;}else if(phase<17000){state='read';x=920;y=700;}else{state='walk';x=920+(phase-17000)/5000*180;y=700+(phase-17000)/5000*20;}}
   if(jumpAt!==null){const t=reduced.matches?1:Math.min(1,(now-jumpAt)/750),ease=t*t*(3-2*t);x=jumpX+(340-jumpX)*ease;y=jumpY+(790-jumpY)*ease;arc=Math.sin(Math.PI*t)*160;if(t===1){seated=true;jumpAt=null;}state=seated?'seated':'jump';}
   if(seated){x=340;y=790;state='seated';}
   setState(state);
