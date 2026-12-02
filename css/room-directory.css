@@ -3,13 +3,13 @@ html body[data-welcome-page] .room-directory-layout>.cdj-room-entrance{width:100
 html body[data-welcome-page] .room-directory-layout>.cdj-room-entrance>.cdj-greeting[data-room]{width:100%!important;max-width:none!important;margin:0!important;min-width:0!important}
 .room-directory{box-sizing:border-box;padding:10px;border:1px solid #62412b;border-radius:16px;background:repeating-linear-gradient(4deg,#4f321a12 0px,#4f321a12 1px,transparent 2px,transparent 19px),linear-gradient(90deg,#815536,#9b6d47,#7d5132);box-shadow:inset 0 0 0 2px #b48b625e,0 6px 16px #56351f24;color:#513421;min-width:0}
 .room-directory-inner{border:1px solid #be966c;border-radius:9px;padding:15px 12px;max-height:var(--directory-height,600px);display:flex;flex-direction:column;min-height:260px;box-sizing:border-box;background:repeating-linear-gradient(3deg,#a4774512 0px,#a4774512 1px,transparent 2px,transparent 22px),linear-gradient(100deg,#ead6ba,#dec09b);box-shadow:inset 0 1px 8px #67472b22}
-html body .room-directory h2{font:700 22px/1.4 "Huninn","Microsoft JhengHei",sans-serif!important;color:#513421!important;margin:0 0 12px!important;padding-bottom:10px;border-bottom:2px solid #9a6c4470}
+html body[data-welcome-page] .room-directory h2{font:700 26px/1.4 "Huninn","Microsoft JhengHei",sans-serif!important;color:#513421!important;margin:0 0 12px!important;text-align:center;flex-shrink:0;padding-bottom:10px;border-bottom:2px solid #9a6c4470}
 .room-directory-list{overflow-y:auto;overscroll-behavior:contain;min-height:0;scrollbar-width:thin;scrollbar-color:#98704a #e4c8a5;scroll-padding-block:8px}
 html body .room-directory .directory-section{margin:0 0 14px!important;padding:0!important}
-html body .room-directory h3{font:400 16px/1.5 "Huninn","Microsoft JhengHei",sans-serif;color:#785332;margin:0 0 5px!important;letter-spacing:.04em}
+html body[data-welcome-page] .room-directory h3{font:700 21px/1.5 "Huninn","Microsoft JhengHei",sans-serif;color:#785332;margin:0 0 5px!important;letter-spacing:.04em}
 .room-directory ul{list-style:none;margin:0;padding:0}
 .room-directory li+li{border-top:1px solid #9e744b36}
-html body[data-welcome-page] .room-directory a{display:flex;align-items:center;min-height:44px;padding:8px 7px;border-radius:6px;color:#543824!important;text-decoration:none;font:400 17px/1.6 "Huninn","Microsoft JhengHei",sans-serif;letter-spacing:.025em;overflow-wrap:anywhere}
+html body[data-welcome-page] .room-directory a{display:flex;align-items:center;min-height:44px;padding:8px 7px;border-radius:6px;color:#543824!important;text-decoration:none;font:400 18px/1.6 "Huninn","Microsoft JhengHei",sans-serif;letter-spacing:.025em;overflow-wrap:anywhere}
 html body[data-welcome-page] .room-directory :is(h2,h3){color:#543824!important}
 html body .room-directory a:hover{background:#fff0d75e;color:#3a2417!important;text-decoration:underline;text-underline-offset:3px}
 .room-directory a:focus-visible{outline:3px solid #79502f;outline-offset:-3px;background:#f6e6cc}
@@ -24,6 +24,6 @@ html body .room-link-bar[hidden]{display:none!important}
  .room-directory-layout{display:block;width:100%;max-width:100%;left:auto;transform:none;margin:0 0 24px}
  .room-directory{margin-top:16px;width:100%}
  .room-directory-inner{max-height:380px;min-height:0;padding:14px}
- html body .room-directory h2{font-size:21px!important}
+ html body .room-directory h2{font-size:25px!important}
  html body[data-welcome-page="articles"] .room-directory-layout>.cdj-room-entrance>.cdj-greeting[data-room="study"]{height:auto!important;aspect-ratio:16/9!important}
 }

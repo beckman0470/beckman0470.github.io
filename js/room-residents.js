@@ -27,7 +27,7 @@ function mount(){
   new ResizeObserver(()=>requestAnimationFrame(size)).observe(scene);requestAnimationFrame(size);
   if(stage.dataset.room==='mom'&&document.body.classList.contains('cdj-manga-reading'))comicMom(stage,scene,people[0]);
  });
- if(document.querySelector('.cdj-room-entrance')&&!document.querySelector('script[data-room-directory]')){const script=document.createElement('script');script.dataset.roomDirectory='true';script.src='/js/room-directory.js?v=20261202-2';document.body.append(script);}
+ if(document.querySelector('.cdj-room-entrance')&&!document.querySelector('script[data-room-directory]')){const script=document.createElement('script');script.dataset.roomDirectory='true';script.src='/js/room-directory.js?v=20261202-3';document.body.append(script);}
 }
 function comicMom(stage,scene,mom){
  if(!mom)return;
