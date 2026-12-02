@@ -7,7 +7,7 @@ const room=stage.dataset.room,make=(tag,cls,text)=>{const e=document.createEleme
 const titles={living:'客廳影片',study:'雞窩文章',mom:'鼠窩漫畫',games:'遊戲分類',ama:'兔窩影片',dining:'餐廳目錄',kitchen:'廚房目錄',bathroom:'浴室目錄'};
 const aside=make('aside','room-directory'),inner=make('div','room-directory-inner'),heading=make('h2','',titles[room]||'房間目錄'),nav=make('nav','room-directory-list');
 nav.setAttribute('aria-label',titles[room]||'房間目錄');inner.append(heading,nav);aside.append(inner);
-const linkStyle=make('link');linkStyle.rel='stylesheet';linkStyle.href='/css/room-directory.css?v=20261202-1';document.head.append(linkStyle);
+const linkStyle=make('link');linkStyle.rel='stylesheet';linkStyle.href='/css/room-directory.css?v=20261202-2';document.head.append(linkStyle);
 function group(label){const section=make('section','directory-section');if(label)section.append(make('h3','',label));const list=make('ul');section.append(list);nav.append(section);return list;}
 function entry(list,label,href,action){const li=make('li'),a=make('a','',label);a.href=href;if(action)a.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();action();});li.append(a);list.append(li);return a;}
 function jump(target){if(!target)return;for(let parent=target.parentElement;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});target.tabIndex=-1;target.focus({preventScroll:true});}

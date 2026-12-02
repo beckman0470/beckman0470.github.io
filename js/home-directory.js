@@ -1,0 +1,1 @@
+(()=>{const board=document.querySelector('.home-room-overview'),directory=document.querySelector('.home-room-directory');if(!board||!directory)return;const align=()=>directory.style.setProperty('--directory-height',Math.max(300,board.getBoundingClientRect().height)+'px');new ResizeObserver(align).observe(board);align();})();

@@ -1,0 +1,17 @@
+body[data-welcome-page="home"] .home-directory-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:18px;align-items:start;margin:0 0 24px}
+body[data-welcome-page="home"] .home-room-overview{min-width:0}
+body[data-welcome-page="home"] .home-room-overview>.home-counts{margin:0 0 14px;gap:10px}
+body[data-welcome-page="home"] .home-room-overview>.room-featured{margin-top:0;margin-bottom:0}
+body[data-welcome-page="home"] .home-room-overview>.room-featured .room-card-body{min-height:80px;padding:12px!important}
+body[data-welcome-page="home"] .home-room-overview>.room-featured .room-card h3{font-size:clamp(18px,1.65vw,25px)!important}
+body[data-welcome-page="home"] .home-room-overview>.room-featured .room-card p{font-size:12px!important}
+body[data-welcome-page="home"] .home-room-overview .home-counts a{gap:5px;padding:10px 5px}
+body[data-welcome-page="home"] .home-room-overview .home-counts strong{font-size:28px}
+body[data-welcome-page="home"] .home-room-overview .home-counts span{font-size:13px}
+body[data-welcome-page="home"] .home-room-directory .room-directory-inner{height:calc(var(--directory-height,480px) - 22px);max-height:none;min-height:0}
+@media(min-width:1001px){body[data-welcome-page="home"] .home-room-overview>.room-featured .room-cover img{max-height:max(100px,calc(100svh - 400px))}}
+@media(max-width:1000px){
+ body[data-welcome-page="home"] .home-directory-layout{display:block}
+ body[data-welcome-page="home"] .home-room-directory{margin-top:18px}
+ body[data-welcome-page="home"] .home-room-directory .room-directory-inner{height:auto;max-height:380px}
+}
