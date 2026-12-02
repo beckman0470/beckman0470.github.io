@@ -1,0 +1,25 @@
+/* Keep the greeting, counts and first four destinations together above the fold. */
+body[data-welcome-page="home"] .site-layout{padding-top:12px}
+body[data-welcome-page="home"] .home-intro{padding:12px 0 10px;margin:0 0 12px}
+body[data-welcome-page="home"] .home-eyebrow{margin-bottom:6px;font-size:11px}
+body[data-welcome-page="home"] #home-title{font-size:clamp(30px,3vw,42px)!important;line-height:1.2!important;margin-bottom:8px!important}
+body[data-welcome-page="home"] .home-subtitle{font-size:15px;line-height:1.5}
+body[data-welcome-page="home"] .site-main>.home-counts{margin:0 0 14px;gap:12px}
+body[data-welcome-page="home"] .home-counts a{padding:10px;gap:8px;border-radius:14px}
+body[data-welcome-page="home"] .home-counts strong{font-size:30px}
+body[data-welcome-page="home"] .home-counts span{font-size:14px}
+body[data-welcome-page="home"] .site-main>.room-featured{margin-top:0;margin-bottom:24px}
+@media(min-width:1041px){
+ body[data-welcome-page="home"] header.cdj-unified-header .cdj-unified-inner{min-height:76px!important;padding:10px 0!important;gap:18px!important;flex-wrap:nowrap!important}
+ body[data-welcome-page="home"] header.cdj-unified-header .entry-subnav{width:auto!important;gap:4px 14px!important;flex-wrap:nowrap!important}
+ body[data-welcome-page="home"] header.cdj-unified-header .entry-subnav a{font-size:clamp(15px,1.25vw,18px)!important;white-space:nowrap}
+ body[data-welcome-page="home"] .site-main>.room-featured .room-cover img{max-height:max(100px,calc(100svh - 410px));object-fit:cover!important}
+ body[data-welcome-page="home"] .site-main>.room-featured .room-card-body{min-height:80px;padding:13px 16px!important}
+ body[data-welcome-page="home"] .site-main>.room-featured .room-card h3{font-size:clamp(22px,1.8vw,28px)!important}
+}
+@media(max-width:580px){
+ body[data-welcome-page="home"] .home-intro{padding:10px 0 8px;margin-bottom:10px}
+ body[data-welcome-page="home"] #home-title{font-size:30px!important}
+ body[data-welcome-page="home"] .home-eyebrow{font-size:10px;letter-spacing:.12em}
+ body[data-welcome-page="home"] .home-counts a{padding:10px 7px}
+}
